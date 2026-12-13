@@ -1,6 +1,7 @@
 import { socialLinks } from "@/lib/constants/navigation";
 
 const links = [
+    { label: "Simple site", href: "/simple" },
     { label: "GitHub", href: socialLinks.github },
     { label: "LinkedIn", href: socialLinks.linkedin },
     { label: "X", href: socialLinks.twitter },
@@ -22,7 +23,7 @@ export function Footer() {
                     <div>
                         <p className="text-lg font-medium tracking-tight">Mohit Mishra</p>
                         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                            Systems programming, and courses where you implement the systems.
+                            Hands-on courses and tools for systems programmers.
                         </p>
                     </div>
                     <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">

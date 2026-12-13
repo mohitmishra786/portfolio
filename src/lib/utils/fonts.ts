@@ -8,6 +8,6 @@ export const geist = Geist({
 
 export const geistMono = Geist_Mono({
     subsets: ["latin"],
-    variable: "--font-mono",
+    variable: "--geist-mono",
     display: "swap",
 });

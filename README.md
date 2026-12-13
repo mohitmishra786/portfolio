@@ -10,15 +10,22 @@ A high-performance, minimalist portfolio showcasing specialized work in **System
 - **Live GitHub Insights**: Real-time stats and contribution feed integrated via GitHub API.
 - **Unified Blog Aggregation**: Automated RSS parsing from **Substack**, **Medium**, and **TheCoreDump**.
 - **Dynamic Projects Hub**: Categorized bento-grid layout for Stars, Forks, and Recent activity.
-- **Responsive Systems Aesthetic**: Premium dark-mode design with smooth CRT effects and Framer Motion transitions.
+- **Responsive Systems Aesthetic**: Light and dark themes with a saved preference.
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (App Router), React 19
+- **Framework**: Next.js 16 (App Router), React 19
 - **Style**: Tailwind CSS v4, Custom CSS Utilities
 - **Animation**: Framer Motion
 - **Data**: Octokit (GitHub), RSS-Parser (Blog)
 - **Deployment**: Vercel
+
+## GitHub activity
+
+Set `GITHUB_TOKEN` in `.env.local` beside `package.json`, then restart the development server.
+Keep the token server-side and out of version control. On Vercel, add the same variable
+in the project's environment settings and redeploy. Without it, the activity page links
+to GitHub and the project catalog uses its saved counts.
 
 ## Project Structure
 

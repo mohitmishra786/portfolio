@@ -3,67 +3,29 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Code2, BrainCircuit, Cpu, Globe } from "lucide-react";
-
-const mohit = {
-    code: ["C", "Python", "JavaScript", "C++", "TypeScript", "Java", "R", "React.js", "Next.js"],
-    askMeAbout: [
-        "Machine Learning",
-        "Deep Learning",
-        "MLOps",
-        "DevOps",
-        "Frontend Development",
-        "Backend Development",
-        "Competitive Programming",
-        "MongoDB",
-        "MySQL",
-        "PostgreSQL",
-        "Flask",
-        "TensorFlow",
-        "Keras",
-        "PyTorch",
-        "REST APIs",
-        "GraphQL",
-        "AWS",
-        "Docker",
-        "Kubernetes",
-        "CI/CD",
-        "Data Structures",
-        "Algorithms"
-    ],
-    technologies: {
-        frontend: ["HTML", "CSS", "JavaScript", "React.js", "Next.js", "Tailwind CSS", "Bootstrap", "Redux", "Material-UI"],
-        backend: ["Flask", "Node.js", "Express.js", "TypeScript", "MongoDB", "MySQL", "PostgreSQL", "GraphQL"],
-        devops: ["AWS", "Docker", "Kubernetes", "Jenkins", "Git", "CI/CD"],
-        machineLearning: ["TensorFlow", "Keras", "PyTorch", "Scikit-learn", "Pandas", "NumPy"]
-    }
-};
+import { Code2, Network, Cpu, Globe, Database } from "lucide-react";
 
 const skillGroups = [
     {
-        title: "Programming Languages",
+        title: "Languages",
         icon: Code2,
-        items: mohit.code,
-        color: "text-primary"
+        items: ["C", "C++", "Rust", "Go", "Python", "Java", "TypeScript", "x86/ARM assembly"],
     },
     {
-        title: "Frontend Engineering",
-        icon: Globe,
-        items: mohit.technologies.frontend,
-        color: "text-primary"
-    },
-    {
-        title: "Backend & Systems",
+        title: "Systems",
         icon: Cpu,
-        items: mohit.technologies.backend,
-        color: "text-primary"
+        items: ["Linux", "eBPF", "ELF", "LLVM/Clang", "GDB", "CMake", "Profiling"],
     },
     {
-        title: "AI & Data Science",
-        icon: BrainCircuit,
-        items: mohit.technologies.machineLearning,
-        color: "text-primary"
-    }
+        title: "Distributed systems",
+        icon: Network,
+        items: ["Raft", "Replication", "Sharding", "Kafka", "gRPC", "TCP/IP"],
+    },
+    {
+        title: "Infrastructure & data",
+        icon: Database,
+        items: ["Docker", "Kubernetes", "AWS", "Terraform", "PostgreSQL", "Redis", "Elasticsearch"],
+    },
 ];
 
 export default function AboutPage() {
@@ -77,11 +39,12 @@ export default function AboutPage() {
                 >
                     <div className="text-center mb-16">
                         <h1 className="text-4xl md:text-6xl font-black mb-4">
-                            Beyond the source code
+                            About Mohit Mishra
                         </h1>
                         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                            I&apos;m Mohit Mishra, a software engineer obsessed with performance,
-                            systems architecture, and full-stack excellence.
+                            I build payment systems at Outpayce from Amadeus in Bengaluru.
+                            Outside work, I write about Linux executables and contribute to
+                            LLVM/Clang, the EDG C++ front end, systemd and Linux sched_ext.
                         </p>
                     </div>
 
@@ -93,16 +56,16 @@ export default function AboutPage() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: i * 0.1 }}
                             >
-                                <Card className="glass border-none h-full hover:bg-white/[0.03] transition-colors">
+                                <Card className="glass border-none h-full hover:bg-muted transition-colors">
                                     <CardHeader className="pb-3 text-center">
-                                        <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-4">
-                                            <group.icon className={`w-6 h-6 ${group.color}`} />
+                                        <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center mx-auto mb-4">
+                                            <group.icon className="size-6 text-primary" />
                                         </div>
                                         <CardTitle className="text-lg font-bold">{group.title}</CardTitle>
                                     </CardHeader>
                                     <CardContent className="flex flex-wrap gap-2 justify-center">
                                         {group.items.map(skill => (
-                                            <Badge key={skill} variant="secondary" className="bg-white/5 border-none hover:bg-primary/20 transition-colors">
+                                            <Badge key={skill} variant="secondary" className="bg-muted border-none hover:bg-primary/20 transition-colors">
                                                 {skill}
                                             </Badge>
                                         ))}
@@ -112,63 +75,31 @@ export default function AboutPage() {
                         ))}
                     </div>
 
-                    <div className="grid lg:grid-cols-3 gap-12 mb-20">
-                        <div className="lg:col-span-2">
-                            <h2 className="text-3xl font-black mb-8">Ask Me About</h2>
-                            <div className="flex flex-wrap gap-3">
-                                {mohit.askMeAbout.map((item, i) => (
-                                    <motion.span
-                                        key={item}
-                                        initial={{ opacity: 0, x: -10 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: i * 0.05 }}
-                                        className="px-4 py-2 rounded-xl bg-white/5 text-sm text-muted-foreground border border-white/5 hover:border-primary/50 hover:text-primary transition-all cursor-default"
-                                    >
-                                        {item}
-                                    </motion.span>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div>
-                            <h2 className="text-3xl font-black mb-8">Cloud & DevOps</h2>
-                            <div className="space-y-4">
-                                {mohit.technologies.devops.map((tool, i) => (
-                                    <div key={tool} className="flex items-center gap-4 group">
-                                        <div className="w-2 h-2 rounded-full bg-primary" />
-                                        <span className="font-mono text-lg text-muted-foreground group-hover:text-white transition-colors">{tool}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="border-t border-white/5 pt-20">
-                        <h2 className="text-3xl font-black mb-12">Professional Journey</h2>
-                        <div className="relative border-l border-white/10 ml-3 md:ml-6 space-y-16">
+                    <div className="border-t border-border pt-20">
+                        <h2 className="text-3xl font-semibold mb-10">Experience</h2>
+                        <div className="relative border-l border-border ml-3 md:ml-6 space-y-16">
                             {[
                                 {
                                     company: "Outpayce from Amadeus",
                                     role: "Software Engineer 2",
                                     period: "Jan 2026 - Present",
-                                    duration: "9 mos",
                                     location: "Bengaluru, Karnataka, India",
                                     mode: "On-site",
                                     desc: [
-                                        "Software Engineer 2 on the payments platform, on-site in Bengaluru."
+                                        "Redesigned how we integrate payment partners, reducing the engineering effort per partner from 250 to 50 person-days.",
+                                        "Built a system of AI agents that connects service owners, dependencies and runbooks to help engineers respond to incidents."
                                     ]
                                 },
                                 {
                                     company: "Outpayce from Amadeus",
-                                    role: "Software Developer",
-                                    period: "Jul 2023 - Jan 2026",
-                                    duration: "2 yrs 7 mos",
+                                    role: "Software Development Engineer",
+                                    period: "Jul 2023 – Dec 2025",
                                     location: "Bengaluru, Karnataka, India",
                                     mode: "Hybrid",
                                     desc: [
-                                        "Learned the C++ and SQL core of the payment processing system quickly, then improved those paths.",
-                                        "Reduced manual work by streamlining payment functionality.",
-                                        "Improved job performance and fixed escalated production issues in code."
+                                        "Profiled and redesigned backend and database operations, cutting a job that took 2.5–3 hours to under 10 seconds.",
+                                        "Reduced daily logging and telemetry volume by 1.1 TB.",
+                                        "Built a log analysis tool that reduced incident analysis time from 45 minutes to 5–8 minutes."
                                     ],
                                     skills: ["C++", "SQL", "Agile Methodologies", "Data Structures", "Algorithms", "Microservices", "DBMS"]
                                 },
@@ -176,7 +107,6 @@ export default function AboutPage() {
                                     company: "Outpayce from Amadeus",
                                     role: "Software Developer Intern",
                                     period: "Feb 2023 - Jul 2023",
-                                    duration: "6 mos",
                                     location: "Bengaluru, Karnataka, India",
                                     mode: "Hybrid",
                                     desc: [
@@ -190,11 +120,10 @@ export default function AboutPage() {
                                     company: "Omdena",
                                     role: "Machine Learning Engineer (Intern)",
                                     period: "Sep 2021 - Jul 2022",
-                                    duration: "11 mos",
-                                    location: "Palo Alto, California, United States",
+                                    location: "Remote",
                                     desc: [
                                         "Managed and guided a team of four engineers in successfully developing an ML prediction model for eviction/homelessness checks.",
-                                        "Improved career recommendation model accuracy from 82% to 91% by implementing advanced techniques.",
+                                        "Improved a career recommendation model’s accuracy from 82% to 91%.",
                                         "Led the development of an image augmentation pipeline for school image datasets.",
                                         "Collaborated with professionals to deploy and manage ML models using edge computing and cloud technologies."
                                     ],
@@ -204,7 +133,6 @@ export default function AboutPage() {
                                     company: "JGEC Winter of Code",
                                     role: "Collaborator",
                                     period: "Feb 2023 - Mar 2023",
-                                    duration: "2 mos",
                                     location: "Remote",
                                     desc: ["Contributed to open source projects and collaborated with the developer community."]
                                 },
@@ -212,14 +140,12 @@ export default function AboutPage() {
                                     company: "Kharagpur Open Source Society",
                                     role: "Collaborator",
                                     period: "Nov 2021 - Feb 2022",
-                                    duration: "4 mos",
                                     desc: ["Participated in open source initiatives and community building."]
                                 },
                                 {
                                     company: "GirlScript Winter of Contributing",
                                     role: "Open Source Contributor",
                                     period: "Aug 2021 - Dec 2021",
-                                    duration: "5 mos",
                                     location: "India",
                                     desc: ["Active contributor to open source repositories and documentation."]
                                 },
@@ -227,16 +153,15 @@ export default function AboutPage() {
                                     company: "iNeuron.ai",
                                     role: "Project Intern",
                                     period: "Jul 2021 - Sep 2021",
-                                    duration: "3 mos",
                                     desc: ["Worked on data science and machine learning projects."]
                                 }
                             ].map((item, i) => (
                                 <div key={i} className="relative pl-8 md:pl-12 group">
                                     {/* Dot */}
-                                    <div className="absolute -left-[5px] md:-left-[5px] top-2 w-3 h-3 rounded-full bg-primary/20 border-2 border-primary group-hover:scale-125 transition-transform bg-black" />
+                                    <div className="absolute -left-[5px] md:-left-[5px] top-2 w-3 h-3 rounded-full border-2 border-primary group-hover:scale-125 transition-transform bg-background" />
 
                                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
-                                        <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-primary transition-colors">
+                                        <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
                                             {item.role}
                                         </h3>
                                         <div className="font-mono text-sm text-muted-foreground whitespace-nowrap">
@@ -244,13 +169,12 @@ export default function AboutPage() {
                                         </div>
                                     </div>
 
-                                    <div className="text-lg font-medium text-white/80 mb-1">{item.company}</div>
+                                    <div className="text-lg font-medium text-foreground/80 mb-1">{item.company}</div>
 
-                                    {(item.location || item.duration || item.mode) && (
+                                    {(item.location || item.mode) && (
                                         <div className="mb-4 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
                                             {item.location && <span className="flex items-center gap-1"><Globe className="w-3 h-3" /> {item.location}</span>}
                                             {item.mode && <span>{item.mode}</span>}
-                                            {item.duration && <span>{item.duration}</span>}
                                         </div>
                                     )}
 
@@ -263,7 +187,7 @@ export default function AboutPage() {
                                     {item.skills && (
                                         <div className="flex flex-wrap gap-2 mt-4">
                                             {item.skills.map(skill => (
-                                                <Badge key={skill} variant="outline" className="text-xs border-white/10 text-white/50 hover:text-white hover:border-white/30">
+                                                <Badge key={skill} variant="outline" className="text-xs border-border text-muted-foreground hover:text-primary hover:border-primary">
                                                     {skill}
                                                 </Badge>
                                             ))}
@@ -274,8 +198,17 @@ export default function AboutPage() {
                         </div>
                     </div>
 
-                    <div className="border-t border-white/5 pt-20 mt-20">
-                        <h2 className="text-3xl font-black mb-12">Publications</h2>
+                    <section className="mt-16 border-t pt-12">
+                        <h2 className="mb-6 text-3xl font-semibold">Education</h2>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h3 className="text-xl font-medium">B.Tech in Computer Science Engineering</h3>
+                            <p className="font-mono text-sm text-muted-foreground">Jul 2019 – Jun 2023</p>
+                        </div>
+                        <p className="mt-2 text-muted-foreground">Lovely Professional University, Punjab, India</p>
+                    </section>
+
+                    <div className="mt-16 border-t pt-12">
+                        <h2 className="text-3xl font-semibold mb-10">Publications</h2>
                         <div className="grid gap-8">
                             {[
                                 {
@@ -303,7 +236,7 @@ export default function AboutPage() {
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
                                 >
-                                    <Card className="glass border-none hover:bg-white/[0.03] transition-colors overflow-hidden">
+                                    <Card className="glass border-none hover:bg-muted transition-colors overflow-hidden">
                                         <CardContent className="p-8">
                                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                                                 <div className="space-y-4 flex-1">
@@ -313,19 +246,19 @@ export default function AboutPage() {
                                                         </Badge>
                                                         <span className="text-sm text-muted-foreground font-mono">{pub.date}</span>
                                                     </div>
-                                                    <h3 className="text-2xl font-bold text-white group-hover:text-primary transition-colors">
+                                                    <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
                                                         {pub.title}
                                                     </h3>
                                                     <p className="text-muted-foreground leading-relaxed">
                                                         {pub.desc}
                                                     </p>
                                                     <div className="flex items-center gap-4 pt-2">
-                                                        <div className="flex items-center gap-2 text-sm text-white/70">
+                                                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
                                                             <span className="font-semibold">{pub.publisher}</span>
                                                         </div>
                                                         {pub.author && (
                                                             <div className="text-sm text-muted-foreground">
-                                                                Author: <span className="text-white/70">{pub.author}</span>
+                                                                Author: <span className="text-muted-foreground">{pub.author}</span>
                                                             </div>
                                                         )}
                                                     </div>
@@ -335,7 +268,7 @@ export default function AboutPage() {
                                                         href={pub.link}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="px-6 py-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all font-bold text-sm whitespace-nowrap"
+                                                        className="px-6 py-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-all font-bold text-sm whitespace-nowrap"
                                                     >
                                                         View Publication
                                                     </a>

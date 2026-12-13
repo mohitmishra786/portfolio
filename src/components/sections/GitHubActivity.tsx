@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import { GitHubCalendar } from "react-github-calendar";
 import { siteConfig } from "@/lib/constants/config";
@@ -7,8 +8,17 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
+interface ActivityEvent {
+    id: string;
+    type: string;
+    created_at: string;
+    repo: { name: string };
+    payload: { commits?: { message: string }[]; action?: string };
+}
+
 export function GitHubActivity() {
-    const [events, setEvents] = useState<any[]>([]);
+    const { resolvedTheme } = useTheme();
+    const [events, setEvents] = useState<ActivityEvent[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -50,7 +60,7 @@ export function GitHubActivity() {
                 >
                     <GitHubCalendar
                         username={siteConfig.githubUsername}
-                        colorScheme="dark"
+                        colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
                         fontSize={12}
                         blockSize={12}
                         blockMargin={4}
@@ -60,7 +70,7 @@ export function GitHubActivity() {
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {loading ? (
                         Array(3).fill(0).map((_, i) => (
-                            <div key={i} className="h-32 bg-white/5 animate-pulse rounded-2xl" />
+                            <div key={i} className="h-32 bg-muted animate-pulse rounded-2xl" />
                         ))
                     ) : (
                         events.map((event, index) => (
@@ -71,7 +81,7 @@ export function GitHubActivity() {
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                             >
-                                <Card className="glass border-none h-full hover:bg-white/5 transition-colors group">
+                                <Card className="glass border-none h-full hover:bg-muted transition-colors group">
                                     <CardHeader className="py-4 px-6">
                                         <div className="flex justify-between items-center mb-2">
                                             <Badge variant="outline" className="text-[10px] uppercase tracking-wider">

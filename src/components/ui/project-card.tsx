@@ -6,7 +6,6 @@ import type { Project } from "@/data/projects";
 
 interface ProjectCardProps {
     project: Project;
-    featured?: boolean;
 }
 
 function formatCount(n?: number): string | null {
@@ -14,8 +13,7 @@ function formatCount(n?: number): string | null {
     return n.toLocaleString("en-US");
 }
 
-export function ProjectCard({ project, featured: forcedFeatured }: ProjectCardProps) {
-    const featured = forcedFeatured ?? project.featured ?? false;
+export function ProjectCard({ project }: ProjectCardProps) {
     const stacks = project.stack.split(",").map((s) => s.trim()).slice(0, 4);
     const hasHomepage = Boolean(project.homepage);
     const starLabel = formatCount(project.stars);
@@ -26,7 +24,7 @@ export function ProjectCard({ project, featured: forcedFeatured }: ProjectCardPr
         <article className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
             <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                    <h3 className="text-lg font-medium tracking-tight">
+                    <h3 className="text-lg font-medium tracking-tight [overflow-wrap:anywhere]">
                         <a
                             href={project.link}
                             target="_blank"
@@ -68,7 +66,7 @@ export function ProjectCard({ project, featured: forcedFeatured }: ProjectCardPr
                 {project.description}
             </p>
 
-            {featured && project.highlights && project.highlights.length > 0 && (
+            {project.featured && project.highlights && project.highlights.length > 0 && (
                 <ul className="mt-4 flex flex-wrap gap-2">
                     {project.highlights.map((highlight) => (
                         <li key={highlight}>
@@ -92,9 +90,11 @@ export function ProjectCard({ project, featured: forcedFeatured }: ProjectCardPr
                 {showStars && (
                     <span className="inline-flex items-center gap-1 tabular-nums">
                         <Star className="size-3 fill-current text-primary" />
-                        {starLabel}
-                        {project.forks ? <span>{project.forks} forks</span> : null}
+                        {starLabel} {project.stars === 1 ? "star" : "stars"}
                     </span>
+                )}
+                {showGithub && Boolean(project.forks) && (
+                    <span>{formatCount(project.forks)} {project.forks === 1 ? "fork" : "forks"}</span>
                 )}
                 {!showGithub && <span>Private repository</span>}
                 {hasHomepage && (

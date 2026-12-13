@@ -3,7 +3,7 @@ type CacheEntry<T> = {
     timestamp: number;
 };
 
-const cache = new Map<string, CacheEntry<any>>();
+const cache = new Map<string, CacheEntry<unknown>>();
 const DEFAULT_TTL = 5 * 60 * 1000; // 5 minutes
 
 export async function getCachedData<T>(
@@ -15,7 +15,7 @@ export async function getCachedData<T>(
     const now = Date.now();
 
     if (entry && now - entry.timestamp < ttl) {
-        return entry.data;
+        return entry.data as T;
     }
 
     const data = await fetcher();

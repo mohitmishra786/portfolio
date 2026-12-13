@@ -16,8 +16,8 @@ const mohit = {
 export function Terminal() {
     const [history, setHistory] = useState<(string | JSX.Element)[]>([
         <div key="welcome" className="mb-4">
-            <div className="text-orange-500 font-bold mb-2">Welcome to Mohit Mishra&apos;s Interactive Terminal!</div>
-            <div className="text-sm opacity-80">Explore my portfolio using simple commands.</div>
+            <div className="text-primary font-bold mb-2">Welcome to Mohit Mishra&apos;s Interactive Terminal!</div>
+            <div className="text-sm text-muted-foreground">Explore my portfolio using simple commands.</div>
         </div>,
         "Type 'help' to see available commands."
     ]);
@@ -26,11 +26,11 @@ export function Terminal() {
 
     const formatBulletList = (items: string[], title: string) => (
         <div className="mb-4">
-            <div className="text-orange-400 font-bold mb-1">{title}:</div>
+            <div className="text-primary font-bold mb-1">{title}:</div>
             <div className="space-y-1 ml-2">
                 {items.map((item, i) => (
                     <div key={i} className="flex items-start gap-2">
-                        <span className="text-orange-500">→</span>
+                        <span className="text-primary">→</span>
                         <span>{item}</span>
                     </div>
                 ))}
@@ -40,22 +40,22 @@ export function Terminal() {
 
     const formatLinkList = (items: { label: string; url: string; desc?: string }[], title: string) => (
         <div className="mb-4">
-            <div className="text-orange-400 font-bold mb-1">{title}:</div>
+            <div className="text-primary font-bold mb-1">{title}:</div>
             <div className="space-y-2 ml-2">
                 {items.map((item, i) => (
                     <div key={i} className="flex flex-col">
                         <div className="flex items-center gap-2">
-                            <span className="text-orange-500">→</span>
+                            <span className="text-primary">→</span>
                             <a
                                 href={item.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-blue-400 hover:text-blue-300 underline underline-offset-4"
+                                className="text-primary hover:text-foreground underline underline-offset-4"
                             >
                                 {item.label}
                             </a>
                         </div>
-                        {item.desc && <div className="text-xs opacity-60 ml-6">{item.desc}</div>}
+                        {item.desc && <div className="text-xs text-muted-foreground ml-6">{item.desc}</div>}
                     </div>
                 ))}
             </div>
@@ -68,20 +68,20 @@ export function Terminal() {
         if (!fullInput) return;
 
         const cmd = fullInput.toLowerCase();
-        let newHistory = [...history, <div key={Date.now()} className="flex gap-2">
-            <span className="text-emerald-500 font-bold">mohit@ubuntu:~$</span>
-            <span className="text-white">{fullInput}</span>
+        const newHistory = [...history, <div key={Date.now()} className="flex gap-2">
+            <span className="text-primary font-bold">mohit@ubuntu:~$</span>
+            <span className="text-foreground">{fullInput}</span>
         </div>];
 
         switch (cmd) {
             case "help":
                 newHistory.push(
-                    <div key="help-output" className="grid grid-cols-2 gap-2 mt-2 opacity-80">
-                        <div><span className="text-orange-400 font-bold">projects</span> - View my key projects</div>
-                        <div><span className="text-orange-400 font-bold">blog</span> - See my technical articles</div>
-                        <div><span className="text-orange-400 font-bold">skills</span> - List my technical expertise</div>
-                        <div><span className="text-orange-400 font-bold">about</span> - Brief bio</div>
-                        <div><span className="text-orange-400 font-bold">clear</span> - Reset terminal history</div>
+                    <div key="help-output" className="grid grid-cols-2 gap-2 mt-2 text-muted-foreground">
+                        <div><span className="text-primary font-bold">projects</span> - View my key projects</div>
+                        <div><span className="text-primary font-bold">blog</span> - See my technical articles</div>
+                        <div><span className="text-primary font-bold">skills</span> - List my technical expertise</div>
+                        <div><span className="text-primary font-bold">about</span> - Brief bio</div>
+                        <div><span className="text-primary font-bold">clear</span> - Reset terminal history</div>
                     </div>
                 );
                 break;
@@ -132,7 +132,7 @@ export function Terminal() {
                 setInput("");
                 return;
             default:
-                newHistory.push(<div key="error" className="text-red-400 italic">Command not found: {cmd}. Type &apos;help&apos; for a list of commands.</div>);
+                newHistory.push(<div key="error" className="text-red-700 dark:text-red-300 italic">Command not found: {cmd}. Type &apos;help&apos; for a list of commands.</div>);
         }
 
         setHistory(newHistory);
@@ -146,29 +146,29 @@ export function Terminal() {
     }, [history]);
 
     return (
-        <section id="terminal" className="py-24 bg-black">
+        <section id="terminal" className="py-24 bg-background">
             <div className="container px-4 mx-auto max-w-4xl">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.98 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    className="relative bg-[#300a24] rounded-xl overflow-hidden border border-white/10 shadow-2xl h-[550px] flex flex-col font-mono"
+                    className="relative bg-card rounded-xl overflow-hidden border border-border shadow-2xl h-[550px] flex flex-col font-mono"
                 >
                     {/* Ubuntu Header */}
-                    <div className="bg-[#410c2f] px-4 py-2 flex items-center justify-between border-b border-white/5">
+                    <div className="bg-muted px-4 py-2 flex items-center justify-between border-b border-border">
                         <div className="flex gap-2">
                             <div className="w-3 h-3 rounded-full bg-red-500/80" />
                             <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
                             <div className="w-3 h-3 rounded-full bg-green-500/80" />
                         </div>
-                        <div className="text-white/60 text-xs font-medium">mohit@ubuntu: ~</div>
+                        <div className="text-muted-foreground text-xs font-medium">mohit@ubuntu: ~</div>
                         <div className="w-12" />
                     </div>
 
                     {/* Content */}
                     <div
                         ref={terminalRef}
-                        className="flex-1 p-6 text-white text-sm overflow-y-auto scrollbar-thin scrollbar-white/10"
+                        className="flex-1 p-6 text-foreground text-sm overflow-y-auto break-words"
                     >
                         <AnimatePresence mode="popLayout">
                             {history.map((item, i) => (
@@ -184,12 +184,13 @@ export function Terminal() {
                         </AnimatePresence>
 
                         <form onSubmit={handleCommand} className="flex items-center gap-2 mt-4">
-                            <span className="text-emerald-400 font-bold whitespace-nowrap">mohit@ubuntu:~$</span>
+                            <span className="text-primary font-bold whitespace-nowrap">mohit@ubuntu:~$</span>
                             <input
                                 type="text"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                className="flex-1 bg-transparent border-none outline-none text-white w-full caret-white"
+                                className="flex-1 bg-transparent border-none outline-none text-foreground w-full caret-primary placeholder:text-muted-foreground min-w-0"
+                                aria-label="Terminal command"
                                 placeholder="explore..."
                             />
                         </form>
