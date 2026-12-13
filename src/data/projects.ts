@@ -3,7 +3,7 @@
  *
  * Stats (stars/forks) reflect GitHub as of the last manual refresh and are
  * optionally overridden at build time by the live GitHub API. See
- * `src/lib/github.ts`. Categories drive the filter chips on the Projects page.
+ * `src/lib/projects.ts`. Categories drive the filter chips on the Projects page.
  */
 
 export type ProjectCategory =
@@ -32,7 +32,7 @@ export interface Project {
     stars?: number;
     /** GitHub fork count. */
     forks?: number;
-    /** Top 3 projects get a larger featured card on the Projects page. */
+    /** Featured projects appear first in each category. */
     featured?: boolean;
     /** Optional highlight metrics rendered as pills on featured cards. */
     highlights?: string[];
@@ -40,10 +40,6 @@ export interface Project {
     order?: number;
     /** False when the GitHub repo is private and should not be linked. */
     repoPublic?: boolean;
-    /** Headline figure for featured rows. */
-    metric?: { value: string; label: string };
-    /** Extra figures shown beside the headline metric. */
-    metrics?: { value: string; label: string }[];
 }
 
 export const PROJECTS: Project[] = [
@@ -53,7 +49,7 @@ export const PROJECTS: Project[] = [
         title: "Build Distributed Systems",
         tagline: "Implement gossip protocols, Raft and storage engines in a series of coding challenges.",
         description:
-            "A hands-on course for distributed systems. You implement real algorithms against Maelstrom-style tests: message passing, gossip, Raft, storage engines, queues, and failure handling, in eight languages. The repository is private. The site is public.",
+            "A hands-on course for distributed systems. You implement real algorithms against Maelstrom-style tests: message passing, gossip, Raft, storage engines, queues, and failure handling, in eight languages.",
         stack: "Distributed Systems, Maelstrom, Go, Rust, C++, Python",
         category: "systems",
         homepage: "https://builddistributedsystem.com",
@@ -62,7 +58,6 @@ export const PROJECTS: Project[] = [
         repoPublic: false,
         featured: true,
         highlights: ["5,000+ users", "28 tracks", "343+ challenges"],
-        metric: { value: "5,000+", label: "users" },
         order: 100,
     },
     {
@@ -70,7 +65,7 @@ export const PROJECTS: Project[] = [
         title: "LowLevelCraft",
         tagline: "Practice C and assembly by building compilers and exploring how operating systems work.",
         description:
-            "A practice site for low-level engineering. Tracks cover language foundations, compilers, CPU architecture, firmware, operating systems, performance, binary analysis, networking, virtual machines, graphics, and storage. The repository is private. The site is public.",
+            "A practice site for low-level engineering. Tracks cover language foundations, compilers, CPU architecture, firmware, operating systems, performance, binary analysis, networking, virtual machines, graphics, and storage.",
         stack: "C, x86, ARM, Compilers, Operating Systems",
         category: "systems",
         homepage: "https://www.lowlevelcraft.com",
@@ -79,7 +74,6 @@ export const PROJECTS: Project[] = [
         repoPublic: false,
         featured: true,
         highlights: ["1,556+ registered users", "479 tasks", "1,551+ test cases"],
-        metric: { value: "1,556+", label: "registered users" },
         order: 95,
     },
     {
@@ -93,39 +87,32 @@ export const PROJECTS: Project[] = [
         homepage: "https://mohitmishra786.github.io/amILearningEnough/",
         github: "https://github.com/mohitmishra786/amILearningEnough",
         link: "https://mohitmishra786.github.io/amILearningEnough/",
-        stars: 1356,
-        forks: 89,
+        stars: 1375,
+        forks: 90,
         featured: true,
-        highlights: ["1,356 stars", "89 forks"],
-        metric: { value: "1,356", label: "GitHub stars" },
         order: 90,
     },
     {
         id: "low-level-dev-skills",
         title: "Low-Level Dev Skills",
-        tagline: "142 agent skills for C, C++, Rust, and Zig.",
+        tagline: "Tools for coding agents working in C, C++, Rust and Zig.",
         description:
-            "A curated suite of AI agent skills for systems and low-level programming, covering compilers, debuggers, profilers, build systems, sanitizers, and binary analysis across C, C++, Rust, and Zig. 51.1k installs on skills.sh, and Published at lowleveldevskills.com.",
+            "Guides agents through compiler diagnostics, debugging, profiling and binary analysis. Includes workflows for build systems and sanitizers.",
         stack: "C/C++, Rust, Zig, Compilers, Debuggers, Profilers",
         category: "developer-tooling",
         homepage: "https://www.lowleveldevskills.com",
         github: "https://github.com/mohitmishra786/low-level-dev-skills",
         link: "https://www.lowleveldevskills.com",
-        stars: 226,
-        forks: 28,
+        stars: 316,
+        forks: 39,
         featured: true,
-        highlights: ["226 stars", "51.1k installs", "142 skills"],
-        metric: { value: "51.1k", label: "installs" },
-        metrics: [
-            { value: "51.1k", label: "installs" },
-            { value: "226", label: "GitHub stars" },
-        ],
+        highlights: ["51.1k installs", "142 skills"],
         order: 85,
     },
     {
         id: "mohit-portfolio",
         title: "Portfolio template",
-        tagline: "Earlier open-source portfolio template, 11 GitHub stars",
+        tagline: "Earlier open-source portfolio template",
         description:
             "An older open-source portfolio template other developers have starred and forked. This site is the current portfolio.",
         stack: "Next.js, TypeScript, React, Tailwind",
@@ -468,16 +455,6 @@ export const PROJECTS: Project[] = [
         order: 40,
     },
 ];
-
-// ─── Derived helpers ──────────────────────────────────────────────────────────
-
-export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured).sort(
-    (a, b) => (b.order ?? 0) - (a.order ?? 0),
-);
-
-export const NON_FEATURED_PROJECTS = PROJECTS.filter(
-    (p) => !p.featured,
-).sort((a, b) => (b.order ?? 0) - (a.order ?? 0));
 
 export const PROJECT_CATEGORIES: {
     id: ProjectCategory | "all";
