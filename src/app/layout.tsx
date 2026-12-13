@@ -4,7 +4,6 @@ import "@/app/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { DataPrefetcher } from "@/components/layout/DataPrefetcher";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { personJsonLd, siteUrl } from "@/lib/seo";
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | Mohit Mishra",
   },
   description:
-    "Mohit Mishra (Chessman), systems programmer. Build Distributed Systems has 5,000+ users. LowLevelCraft has 1,556+ registered users. amILearningEnough has 1,356 GitHub stars.",
+    "Mohit Mishra builds developer tools, contributes to compilers and Linux schedulers, and teaches distributed systems and low-level programming.",
   keywords: [
     "Mohit Mishra",
     "Chessman",
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: "Mohit Mishra | Systems Programming & OS Development",
     description:
-      "Systems programmer. Build Distributed Systems (5,000+ users), LowLevelCraft (1,556+ users), and the amILearningEnough roadmap (1,356 GitHub stars).",
+      "Mohit Mishra builds developer tools, contributes to compilers and Linux schedulers, and teaches distributed systems and low-level programming.",
     siteName: "Mohit Mishra",
     locale: "en_US",
   },
@@ -57,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mohit Mishra | Systems Programming & OS Development",
     description:
-      "Systems programmer. Build Distributed Systems (5,000+ users) and LowLevelCraft (1,556+ users).",
+      "Mohit Mishra builds developer tools, contributes to compilers and Linux schedulers, and teaches distributed systems and low-level programming.",
     creator: "@chessMan786",
   },
 };
@@ -89,7 +88,6 @@ export default function RootLayout({
             >
               Skip to content
             </a>
-            <DataPrefetcher />
             <Header />
             <main id="content" className="flex-1">{children}</main>
             <Footer />

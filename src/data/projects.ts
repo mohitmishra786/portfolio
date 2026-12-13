@@ -51,7 +51,7 @@ export const PROJECTS: Project[] = [
     {
         id: "build-distributed-systems",
         title: "Build Distributed Systems",
-        tagline: "28 tracks and 343+ challenges, from message passing to consensus",
+        tagline: "Implement gossip protocols, Raft and storage engines in a series of coding challenges.",
         description:
             "A hands-on course for distributed systems. You implement real algorithms against Maelstrom-style tests: message passing, gossip, Raft, storage engines, queues, and failure handling, in eight languages. The repository is private. The site is public.",
         stack: "Distributed Systems, Maelstrom, Go, Rust, C++, Python",
@@ -68,7 +68,7 @@ export const PROJECTS: Project[] = [
     {
         id: "lowlevelcraft",
         title: "LowLevelCraft",
-        tagline: "479 tasks in C, assembly, compilers, CPUs, and operating systems",
+        tagline: "Practice C and assembly by building compilers and exploring how operating systems work.",
         description:
             "A practice site for low-level engineering. Tracks cover language foundations, compilers, CPU architecture, firmware, operating systems, performance, binary analysis, networking, virtual machines, graphics, and storage. The repository is private. The site is public.",
         stack: "C, x86, ARM, Compilers, Operating Systems",
@@ -85,9 +85,9 @@ export const PROJECTS: Project[] = [
     {
         id: "amilearningenough",
         title: "amILearningEnough",
-        tagline: "Low-level programming roadmap with 1,356 GitHub stars",
+        tagline: "A roadmap for learning C, x86 assembly and systems programming",
         description:
-            "A curated low-level programming roadmap and resource hub covering C, x86 assembly, systems programming, deep learning, and neural networks. Forked 89 times for personal learning tracks.",
+            "A curated low-level programming roadmap and resource hub covering C, x86 assembly, systems programming, deep learning, and neural networks.",
         stack: "C, x86 Assembly, Systems Programming, Deep Learning",
         category: "systems",
         homepage: "https://mohitmishra786.github.io/amILearningEnough/",
@@ -103,9 +103,9 @@ export const PROJECTS: Project[] = [
     {
         id: "low-level-dev-skills",
         title: "Low-Level Dev Skills",
-        tagline: "142 agent skills for C, C++, Rust, and Zig. 226 GitHub stars.",
+        tagline: "142 agent skills for C, C++, Rust, and Zig.",
         description:
-            "A curated suite of AI agent skills for systems and low-level programming, covering compilers, debuggers, profilers, build systems, sanitizers, and binary analysis across C, C++, Rust, and Zig. 51.1k installs on skills.sh, and 226 GitHub stars. Published at lowleveldevskills.com.",
+            "A curated suite of AI agent skills for systems and low-level programming, covering compilers, debuggers, profilers, build systems, sanitizers, and binary analysis across C, C++, Rust, and Zig. 51.1k installs on skills.sh, and Published at lowleveldevskills.com.",
         stack: "C/C++, Rust, Zig, Compilers, Debuggers, Profilers",
         category: "developer-tooling",
         homepage: "https://www.lowleveldevskills.com",
@@ -173,9 +173,9 @@ export const PROJECTS: Project[] = [
     {
         id: "mdmend",
         title: "mdmend",
-        tagline: "Go Markdown linter, 50 rules, 38 auto-fixable",
+        tagline: "Go Markdown linter, 57 rules, 40 auto-fixable",
         description:
-            "A fast Go Markdown linter and fixer with 50 rules (38 auto-fixable), shipped as a single zero-runtime-dependency binary. Distributed via Homebrew, Scoop, and GitHub Actions with SARIF output.",
+            "A fast Go Markdown linter and fixer with 57 rules (40 auto-fixable), shipped as a single zero-runtime-dependency binary. Distributed via Homebrew, Scoop, and GitHub Actions with SARIF output.",
         stack: "Go, CLI, Linter, GitHub Actions",
         category: "developer-tooling",
         homepage: "https://mohitmishra786.github.io/mdmend/",
@@ -309,7 +309,7 @@ export const PROJECTS: Project[] = [
     {
         id: "vislab",
         title: "VisLab",
-        tagline: "Embeddable CPU/cache/scheduler simulations, 17 widgets",
+        tagline: "Embed interactive simulations of CPU pipelines, caches and schedulers in technical articles.",
         description:
             "Canvas-based simulations for CPU pipelines, caches, schedulers, and storage. 17 widgets you can embed in Astro, React, Jekyll, or static HTML.",
         stack: "TypeScript, Canvas, Astro, React",

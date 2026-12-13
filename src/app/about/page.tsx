@@ -77,11 +77,10 @@ export default function AboutPage() {
                 >
                     <div className="text-center mb-16">
                         <h1 className="text-4xl md:text-6xl font-black mb-4">
-                            Beyond the source code
+                            About Mohit Mishra
                         </h1>
                         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                            I&apos;m Mohit Mishra, a software engineer obsessed with performance,
-                            systems architecture, and full-stack excellence.
+                            I&apos;m Mohit Mishra, a systems programmer. I write guides about operating systems, compilers and ELF binaries, and contribute to EDG and Linux sched_ext.
                         </p>
                     </div>
 
@@ -93,16 +92,16 @@ export default function AboutPage() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: i * 0.1 }}
                             >
-                                <Card className="glass border-none h-full hover:bg-white/[0.03] transition-colors">
+                                <Card className="glass border-none h-full hover:bg-muted transition-colors">
                                     <CardHeader className="pb-3 text-center">
-                                        <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-4">
+                                        <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center mx-auto mb-4">
                                             <group.icon className={`w-6 h-6 ${group.color}`} />
                                         </div>
                                         <CardTitle className="text-lg font-bold">{group.title}</CardTitle>
                                     </CardHeader>
                                     <CardContent className="flex flex-wrap gap-2 justify-center">
                                         {group.items.map(skill => (
-                                            <Badge key={skill} variant="secondary" className="bg-white/5 border-none hover:bg-primary/20 transition-colors">
+                                            <Badge key={skill} variant="secondary" className="bg-muted border-none hover:bg-primary/20 transition-colors">
                                                 {skill}
                                             </Badge>
                                         ))}
@@ -122,7 +121,7 @@ export default function AboutPage() {
                                         initial={{ opacity: 0, x: -10 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: i * 0.05 }}
-                                        className="px-4 py-2 rounded-xl bg-white/5 text-sm text-muted-foreground border border-white/5 hover:border-primary/50 hover:text-primary transition-all cursor-default"
+                                        className="px-4 py-2 rounded-xl bg-muted text-sm text-muted-foreground border border-border hover:border-primary/50 hover:text-primary transition-all cursor-default"
                                     >
                                         {item}
                                     </motion.span>
@@ -133,19 +132,19 @@ export default function AboutPage() {
                         <div>
                             <h2 className="text-3xl font-black mb-8">Cloud & DevOps</h2>
                             <div className="space-y-4">
-                                {mohit.technologies.devops.map((tool, i) => (
+                                {mohit.technologies.devops.map((tool) => (
                                     <div key={tool} className="flex items-center gap-4 group">
                                         <div className="w-2 h-2 rounded-full bg-primary" />
-                                        <span className="font-mono text-lg text-muted-foreground group-hover:text-white transition-colors">{tool}</span>
+                                        <span className="font-mono text-lg text-muted-foreground group-hover:text-primary transition-colors">{tool}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
                     </div>
 
-                    <div className="border-t border-white/5 pt-20">
+                    <div className="border-t border-border pt-20">
                         <h2 className="text-3xl font-black mb-12">Professional Journey</h2>
-                        <div className="relative border-l border-white/10 ml-3 md:ml-6 space-y-16">
+                        <div className="relative border-l border-border ml-3 md:ml-6 space-y-16">
                             {[
                                 {
                                     company: "Outpayce from Amadeus",
@@ -233,10 +232,10 @@ export default function AboutPage() {
                             ].map((item, i) => (
                                 <div key={i} className="relative pl-8 md:pl-12 group">
                                     {/* Dot */}
-                                    <div className="absolute -left-[5px] md:-left-[5px] top-2 w-3 h-3 rounded-full bg-primary/20 border-2 border-primary group-hover:scale-125 transition-transform bg-black" />
+                                    <div className="absolute -left-[5px] md:-left-[5px] top-2 w-3 h-3 rounded-full border-2 border-primary group-hover:scale-125 transition-transform bg-background" />
 
                                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
-                                        <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-primary transition-colors">
+                                        <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
                                             {item.role}
                                         </h3>
                                         <div className="font-mono text-sm text-muted-foreground whitespace-nowrap">
@@ -244,7 +243,7 @@ export default function AboutPage() {
                                         </div>
                                     </div>
 
-                                    <div className="text-lg font-medium text-white/80 mb-1">{item.company}</div>
+                                    <div className="text-lg font-medium text-foreground/80 mb-1">{item.company}</div>
 
                                     {(item.location || item.duration || item.mode) && (
                                         <div className="mb-4 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
@@ -263,7 +262,7 @@ export default function AboutPage() {
                                     {item.skills && (
                                         <div className="flex flex-wrap gap-2 mt-4">
                                             {item.skills.map(skill => (
-                                                <Badge key={skill} variant="outline" className="text-xs border-white/10 text-white/50 hover:text-white hover:border-white/30">
+                                                <Badge key={skill} variant="outline" className="text-xs border-border text-muted-foreground hover:text-primary hover:border-primary">
                                                     {skill}
                                                 </Badge>
                                             ))}
@@ -274,7 +273,7 @@ export default function AboutPage() {
                         </div>
                     </div>
 
-                    <div className="border-t border-white/5 pt-20 mt-20">
+                    <div className="border-t border-border pt-20 mt-20">
                         <h2 className="text-3xl font-black mb-12">Publications</h2>
                         <div className="grid gap-8">
                             {[
@@ -303,7 +302,7 @@ export default function AboutPage() {
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
                                 >
-                                    <Card className="glass border-none hover:bg-white/[0.03] transition-colors overflow-hidden">
+                                    <Card className="glass border-none hover:bg-muted transition-colors overflow-hidden">
                                         <CardContent className="p-8">
                                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                                                 <div className="space-y-4 flex-1">
@@ -313,19 +312,19 @@ export default function AboutPage() {
                                                         </Badge>
                                                         <span className="text-sm text-muted-foreground font-mono">{pub.date}</span>
                                                     </div>
-                                                    <h3 className="text-2xl font-bold text-white group-hover:text-primary transition-colors">
+                                                    <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
                                                         {pub.title}
                                                     </h3>
                                                     <p className="text-muted-foreground leading-relaxed">
                                                         {pub.desc}
                                                     </p>
                                                     <div className="flex items-center gap-4 pt-2">
-                                                        <div className="flex items-center gap-2 text-sm text-white/70">
+                                                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
                                                             <span className="font-semibold">{pub.publisher}</span>
                                                         </div>
                                                         {pub.author && (
                                                             <div className="text-sm text-muted-foreground">
-                                                                Author: <span className="text-white/70">{pub.author}</span>
+                                                                Author: <span className="text-muted-foreground">{pub.author}</span>
                                                             </div>
                                                         )}
                                                     </div>
@@ -335,7 +334,7 @@ export default function AboutPage() {
                                                         href={pub.link}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="px-6 py-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all font-bold text-sm whitespace-nowrap"
+                                                        className="px-6 py-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-all font-bold text-sm whitespace-nowrap"
                                                     >
                                                         View Publication
                                                     </a>

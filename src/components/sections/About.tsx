@@ -1,95 +1,19 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export function About() {
-    const [stats, setStats] = useState([
-        { label: "GitHub stars", value: "---" },
-        { label: "Public repos", value: "---" },
-        { label: "Blog posts", value: "---" },
-    ]);
-
-    useEffect(() => {
-        // Fetch GitHub Stats
-        fetch("/api/github")
-            .then(res => res.json())
-            .then(data => {
-                if (data.stats) {
-                    setStats(prev => prev.map(s => {
-                        if (s.label === "GitHub stars") return { ...s, value: `${data.stats.stars}+` };
-                        if (s.label === "Public repos") return { ...s, value: `${data.stats.projects}` };
-                        return s;
-                    }));
-                }
-            })
-            .catch(err => console.error("Error fetching GitHub stats:", err));
-
-        // Fetch Blog Stats
-        fetch("/api/blog")
-            .then(res => res.json())
-            .then(data => {
-                if (data.stats) {
-                    setStats(prev => prev.map(s => {
-                        if (s.label === "Blog posts") return { ...s, value: `${data.stats.total}+` };
-                        return s;
-                    }));
-                }
-            })
-            .catch(err => console.error("Error fetching blog stats:", err));
-    }, []);
-
     return (
-        <section id="about" className="py-24 bg-muted/30">
-            <div className="container px-4 mx-auto">
-                <div className="grid lg:grid-cols-2 gap-16 items-center">
-                    <motion.div
-                        initial={false}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.45 }}
-                    >
-                        <h2 className="mb-8 text-3xl font-medium tracking-tight md:text-5xl">
-                            Below the abstractions
-                        </h2>
-                        <div className="space-y-6 text-lg text-muted-foreground">
-                            <p>
-                                My journey into low-level programming started with a simple question:
-                                how does the hardware actually talk to the software? This curiosity led me
-                                down the hole of kernel development, memory management, and processor architectures.
-                            </p>
-                            <p>
-                                Today, I specialize in building operating systems and experimental system software.
-                                I believe that to truly understand computing, one must look below the abstractions and
-                                embrace the complexity of the hardware-software interface.
-                            </p>
-                            <p>
-                                When I&apos;m not debugging kernel panics or optimizing cache performance, I write about my
-                                findings on my blog, sharing the intricacies of systems programming
-                                with the developer community.
-                            </p>
-                        </div>
-                    </motion.div>
-
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-                        {stats.map((stat, index) => (
-                            <motion.div
-                                key={stat.label}
-                                initial={false}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                            >
-                                <div className="border-t border-border pt-4">
-                                    <span className="block text-3xl font-medium tabular-nums tracking-tight">
-                                        {stat.value}
-                                    </span>
-                                    <span className="mt-1 block text-sm text-muted-foreground">{stat.label}</span>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
+        <section id="about" className="mx-auto grid max-w-6xl gap-5 px-5 py-12 md:grid-cols-3">
+            <h2 className="text-3xl font-semibold">Open source</h2>
+            <div className="md:col-span-2">
+                <p className="text-lg leading-relaxed text-muted-foreground">
+                    I contribute fixes to the EDG C/C++ compiler front end and Linux schedulers in sched_ext.
+                    I also maintain <a className="text-foreground underline underline-offset-4" href="https://github.com/mohitmishra786/mdmend">mdmend</a>,
+                    a Markdown linter that can fix 40 of the 57 issues it checks for.
+                </p>
+                <Link className="mt-5 inline-flex items-center gap-2 text-sm text-primary hover:underline" href="/open-source-activity">
+                    View contributions <ArrowRight size={16} />
+                </Link>
             </div>
         </section>
     );

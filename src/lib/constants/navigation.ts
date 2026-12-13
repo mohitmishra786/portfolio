@@ -1,10 +1,9 @@
 export const navItems = [
     { name: "Home", href: "/" },
     { name: "Projects", href: "/projects" },
-    { name: "Open Source Activity", href: "/open-source-activity" },
-    { name: "Simple", href: "/simple" },
+    { name: "Open source", href: "/open-source-activity" },
     { name: "About", href: "/about" },
-    { name: "Blog", href: "/blog" },
+    { name: "Writing", href: "/blog" },
     { name: "Contact", href: "/contact" },
 ];
 

@@ -79,7 +79,7 @@ export function Newsletter() {
                             <motion.div
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="flex flex-col items-center gap-4 text-emerald-500"
+                                className="flex flex-col items-center gap-4 text-primary"
                             >
                                 <CheckCircle2 className="w-12 h-12" />
                                 <p className="text-xl font-bold">Subscribed! Check your inbox.</p>
@@ -138,7 +138,7 @@ export function Newsletter() {
                                         <motion.p
                                             initial={{ opacity: 0, height: 0 }}
                                             animate={{ opacity: 1, height: "auto" }}
-                                            className="text-red-400 text-xs text-left ml-4 mt-2"
+                                            className="text-red-700 dark:text-red-300 text-xs text-left ml-4 mt-2"
                                         >
                                             {errors.email.message}
                                         </motion.p>
@@ -148,7 +148,7 @@ export function Newsletter() {
                                         <motion.div
                                             initial={{ opacity: 0, scale: 0.9 }}
                                             animate={{ opacity: 1, scale: 1 }}
-                                            className="flex items-center gap-2 text-red-400 bg-red-400/10 p-3 rounded-xl text-sm"
+                                            className="flex items-center gap-2 text-red-700 dark:text-red-300 bg-red-400/10 p-3 rounded-xl text-sm"
                                         >
                                             <AlertCircle className="w-4 h-4 shrink-0" />
                                             <p>{errorMessage}</p>
@@ -159,7 +159,7 @@ export function Newsletter() {
                         )}
                     </AnimatePresence>
 
-                    <p className="mt-8 text-xs text-muted-foreground opacity-60">
+                    <p className="mt-8 text-xs text-muted-foreground">
                         Join developers from <span className="text-primary">TheCoreDump</span> & <span className="text-primary">exploring-os</span>.
                     </p>
                 </motion.div>

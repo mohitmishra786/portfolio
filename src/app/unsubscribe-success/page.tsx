@@ -25,7 +25,7 @@ export default function UnsubscribeSuccess() {
                 className="w-full max-w-md rounded-xl border border-border bg-card p-8 text-center"
             >
                 <div className="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle className="w-10 h-10 text-emerald-500" />
+                    <CheckCircle className="w-10 h-10 text-primary" />
                 </div>
 
                 <h1 className="mb-4 text-3xl font-medium tracking-tight">Unsubscribed</h1>
@@ -53,7 +53,7 @@ export default function UnsubscribeSuccess() {
                     <motion.p
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="text-emerald-500 text-sm mb-8"
+                        className="text-primary text-sm mb-8"
                     >
                         Thank you for your feedback!
                     </motion.p>
